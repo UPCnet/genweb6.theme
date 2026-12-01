@@ -5,6 +5,6 @@
     }
 }
 
-.portletWrapper:has(#baners) + .portletWrapper:has(#baners) {
+.portletWrapper:has(.portlet-baners) + .portletWrapper:has(.portlet-baners) {
     margin-top: 1rem;
 }
