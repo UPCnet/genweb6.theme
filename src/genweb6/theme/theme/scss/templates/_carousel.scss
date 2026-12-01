@@ -255,24 +255,38 @@
   }
 
 
-  // Botó d'aturar el passi automàtic: primer control, a dalt a l'esquerra.
+  // Botó d'aturar el passi automàtic: primer control. Caixa com la dels
+  // carrussels normals però al marge esquerre del .carousel-inner (2,5rem, on
+  // hi ha les fletxes centrades en vertical), sense tapar cap imatge. Vora i
+  // icona blau UPC; en passar-hi el ratolí, fons blau i icona blanca.
   .carousel-control-pause {
     position: absolute;
     top: 0;
     left: 0;
     z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
     padding: 0;
-    border: 0;
-    background: none;
-    line-height: 1;
+    border: 1px solid var(--bs-primary);
+    border-radius: var(--bs-border-radius);
+    background-color: var(--bs-white);
+    transition: background-color .15s ease;
 
     i.bi {
-      font-size: 1.5rem;
+      font-size: 1.25rem;
+      line-height: 1;
       color: var(--bs-primary);
     }
 
-    &:hover i.bi {
-      color: var(--bs-primary-hover);
+    &:hover {
+      background-color: var(--bs-primary);
+
+      i.bi {
+        color: var(--bs-white);
+      }
     }
   }
 

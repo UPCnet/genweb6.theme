@@ -32044,48 +32044,59 @@ body.template-header-controlpanel #formfield-form-widgets-hero_image {
 .template-multiple-carousel .carousel-inner .carousel-item img:not(.disable-auto-proportions) {
   aspect-ratio: 4 / 3;
 }
-/* line 259, ../scss/templates/_carousel.scss */
+/* line 262, ../scss/templates/_carousel.scss */
 .template-multiple-carousel .carousel-control-pause {
   position: absolute;
   top: 0;
   left: 0;
   z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
   padding: 0;
-  border: 0;
-  background: none;
-  line-height: 1;
+  border: 1px solid var(--bs-primary);
+  border-radius: var(--bs-border-radius);
+  background-color: var(--bs-white);
+  transition: background-color .15s ease;
 }
-/* line 269, ../scss/templates/_carousel.scss */
+/* line 278, ../scss/templates/_carousel.scss */
 .template-multiple-carousel .carousel-control-pause i.bi {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
+  line-height: 1;
   color: var(--bs-primary);
 }
-/* line 274, ../scss/templates/_carousel.scss */
-.template-multiple-carousel .carousel-control-pause:hover i.bi {
-  color: var(--bs-primary-hover);
+/* line 284, ../scss/templates/_carousel.scss */
+.template-multiple-carousel .carousel-control-pause:hover {
+  background-color: var(--bs-primary);
 }
-/* line 282, ../scss/templates/_carousel.scss */
+/* line 287, ../scss/templates/_carousel.scss */
+.template-multiple-carousel .carousel-control-pause:hover i.bi {
+  color: var(--bs-white);
+}
+/* line 296, ../scss/templates/_carousel.scss */
 .template-multiple-carousel .carousel-control-prev i.bi,
 .template-multiple-carousel .carousel-control-next i.bi {
   font-size: 2rem;
   color: var(--bs-primary);
 }
-/* line 286, ../scss/templates/_carousel.scss */
+/* line 300, ../scss/templates/_carousel.scss */
 .template-multiple-carousel .carousel-control-prev i.bi:hover,
 .template-multiple-carousel .carousel-control-next i.bi:hover {
   color: var(--bs-primary-hover);
 }
 @media (max-width: 767px) {
-  /* line 294, ../scss/templates/_carousel.scss */
+  /* line 308, ../scss/templates/_carousel.scss */
   .template-multiple-carousel .carousel-inner .carousel-item > div {
     display: none;
   }
-  /* line 298, ../scss/templates/_carousel.scss */
+  /* line 312, ../scss/templates/_carousel.scss */
   .template-multiple-carousel .carousel-inner .carousel-item > div:first-child {
     display: block;
   }
 }
-/* line 304, ../scss/templates/_carousel.scss */
+/* line 318, ../scss/templates/_carousel.scss */
 .template-multiple-carousel .carousel-inner .carousel-item.active,
 .template-multiple-carousel .carousel-inner .carousel-item-next,
 .template-multiple-carousel .carousel-inner .carousel-item-prev {
@@ -32093,66 +32104,66 @@ body.template-header-controlpanel #formfield-form-widgets-hero_image {
   gap: 2rem;
 }
 @media (max-width: 767px) {
-  /* line 313, ../scss/templates/_carousel.scss */
+  /* line 327, ../scss/templates/_carousel.scss */
   .template-multiple-carousel .carousel-inner .carousel-item-end.active,
   .template-multiple-carousel .carousel-inner .carousel-item-next {
     transform: translateX(100%);
   }
-  /* line 318, ../scss/templates/_carousel.scss */
+  /* line 332, ../scss/templates/_carousel.scss */
   .template-multiple-carousel .carousel-inner .carousel-item-start.active,
   .template-multiple-carousel .carousel-inner .carousel-item-prev {
     transform: translateX(-100%);
   }
 }
 @media (min-width: 768px) {
-  /* line 326, ../scss/templates/_carousel.scss */
+  /* line 340, ../scss/templates/_carousel.scss */
   .template-multiple-carousel .carousel-inner .carousel-item-end.active,
   .template-multiple-carousel .carousel-inner .carousel-item-next {
     transform: translateX(calc(100% / 3));
   }
-  /* line 331, ../scss/templates/_carousel.scss */
+  /* line 345, ../scss/templates/_carousel.scss */
   .template-multiple-carousel .carousel-inner .carousel-item-start.active,
   .template-multiple-carousel .carousel-inner .carousel-item-prev {
     transform: translateX(calc(-100% / 3));
   }
-  /* line 338, ../scss/templates/_carousel.scss */
+  /* line 352, ../scss/templates/_carousel.scss */
   .template-multiple-carousel .carousel-item.active.carousel-item-start > .w-100:not(:first-child) {
     opacity: 0;
   }
-  /* line 345, ../scss/templates/_carousel.scss */
+  /* line 359, ../scss/templates/_carousel.scss */
   .template-multiple-carousel .carousel-item.active.carousel-item-end > .w-100:not(:last-child) {
     opacity: 0;
   }
 }
 @media (min-width: 992px) {
-  /* line 353, ../scss/templates/_carousel.scss */
+  /* line 367, ../scss/templates/_carousel.scss */
   .template-multiple-carousel .carousel-inner .carousel-item-end.active,
   .template-multiple-carousel .carousel-inner .carousel-item-next {
     transform: translateX(25%);
   }
-  /* line 358, ../scss/templates/_carousel.scss */
+  /* line 372, ../scss/templates/_carousel.scss */
   .template-multiple-carousel .carousel-inner .carousel-item-start.active,
   .template-multiple-carousel .carousel-inner .carousel-item-prev {
     transform: translateX(-25%);
   }
 }
-/* line 364, ../scss/templates/_carousel.scss */
+/* line 378, ../scss/templates/_carousel.scss */
 .template-multiple-carousel .carousel-inner .carousel-item-end,
 .template-multiple-carousel .carousel-inner .carousel-item-start {
   transform: translateX(0);
 }
 
-/* line 379, ../scss/templates/_carousel.scss */
+/* line 393, ../scss/templates/_carousel.scss */
 .col-md-2 > .portletWrapper .template-carousel .carousel-item img:not(.disable-auto-proportions),
 .col-md-3 > .portletWrapper .template-carousel .carousel-item img:not(.disable-auto-proportions) {
   aspect-ratio: 1;
 }
-/* line 383, ../scss/templates/_carousel.scss */
+/* line 397, ../scss/templates/_carousel.scss */
 .col-md-2 > .portletWrapper .template-carousel .carousel-item p,
 .col-md-3 > .portletWrapper .template-carousel .carousel-item p {
   font-size: 14px;
 }
-/* line 387, ../scss/templates/_carousel.scss */
+/* line 401, ../scss/templates/_carousel.scss */
 .col-md-2 > .portletWrapper .template-carousel .carousel-item h6,
 .col-md-2 > .portletWrapper .template-carousel .carousel-item .h6,
 .col-md-3 > .portletWrapper .template-carousel .carousel-item h6,
@@ -32160,7 +32171,7 @@ body.template-header-controlpanel #formfield-form-widgets-hero_image {
   color: var(--bs-dark);
 }
 
-/* line 404, ../scss/templates/_carousel.scss */
+/* line 418, ../scss/templates/_carousel.scss */
 .col-md-4 > .portletWrapper .template-carousel .carousel-item img:not(.disable-auto-proportions) {
   aspect-ratio: 4 / 3;
 }
