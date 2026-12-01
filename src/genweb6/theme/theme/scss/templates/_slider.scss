@@ -55,4 +55,20 @@
       max-width: unset;
     }
   }
+
+  // Moviment automàtic infinit: s'atura amb el ratolí o el focus a dins (2.2.2).
+  &:hover .slide-track,
+  &:focus-within .slide-track {
+    -webkit-animation-play-state: paused;
+    animation-play-state: paused;
+  }
+
+  // Sense animació si l'usuari ha demanat reduir el moviment.
+  @media (prefers-reduced-motion: reduce) {
+
+    .slide-track {
+      -webkit-animation: none;
+      animation: none;
+    }
+  }
 }

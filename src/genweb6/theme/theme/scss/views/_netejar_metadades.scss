@@ -27,7 +27,8 @@
   }
 
   &__warning {
-    color: #d9534f;
+    // #d9534f donava 3,96:1 sobre blanc; #b52b27 passa l'AA (≥4,5:1).
+    color: #b52b27;
     font-weight: 500;
     margin-top: 15px;
   }

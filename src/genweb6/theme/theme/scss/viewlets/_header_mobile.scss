@@ -53,6 +53,13 @@
     .navbar-toggler:focus {
       box-shadow: none;
     }
+
+    // Sense el box-shadow el botó quedava sense focus visible (2.4.7).
+    // Contorn sobre el fons de la capçalera: 7,2:1 en blanc, blanc 15,4:1 en fosc.
+    .navbar-toggler:focus-visible {
+      outline: 3px solid var(--gw-focus-color);
+      outline-offset: 2px;
+    }
   }
 
   .navbar-nav {
@@ -131,7 +138,12 @@
       padding: 0;
       font: inherit;
       cursor: pointer;
-      outline: inherit;
+
+      // Dins l'offcanvas fosc (.text-bg-dark): contorn blanc, 15,4:1.
+      &:focus-visible {
+        outline: 3px solid var(--gw-focus-color);
+        outline-offset: 2px;
+      }
     }
 
     .livesearch-results {

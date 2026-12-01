@@ -6,6 +6,14 @@ body.template-folder_index_view {
         #folder-index-view.well{
             list-style: none;
 
+            // Primer nivell: ara és h2 (abans h3, just sota el h1). Sense el pes
+            // ni el marge inferior dels h2 de #content.
+            h2 {
+                font-weight: 400;
+                margin-bottom: 0;
+            }
+
+            h2 a,
             h3 a {
                 text-decoration: none;
                 font-size: 20px;

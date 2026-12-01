@@ -49,7 +49,9 @@ body.template-techoffer_filter {
           }
         }
 
-        h2 {
+        // El titular de cada resultat ara és h3.tileHeadline (abans h2).
+        h2,
+        .tileHeadline {
           font-weight: 500;
           font-size: var(--gw-font-size-xxl);
           margin-bottom: 0.2rem;

@@ -132,7 +132,9 @@ body.template-grid_events_view {
                   margin-top: -2px;
                 }
 
+                // Era un <p>; ara és un <span> (dins de <time>): manté la línia pròpia.
                 .event-years {
+                  display: block;
                   padding-bottom: 0;
                   margin-bottom: 0;
                   margin-top: 2px;

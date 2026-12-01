@@ -23,6 +23,11 @@
   }
 }
 
+// Destí del focus programàtic (botó del hero): no és un control, sense contorn.
+#main-container[tabindex="-1"]:focus {
+  outline: none;
+}
+
 #header-cintillo {
   width: 100%;
   padding: 1em var(--gw-viewlet-horizontal-width);
@@ -34,14 +39,11 @@
     font-weight: 800;
   }
 
+  // Text sencer sempre: abans es tallava en una línia (ellipsis) i només es
+  // desplegava amb :hover, així que amb teclat, en tàctil o a 320 px es perdia
+  // (WCAG 2.1.1, 1.4.10, 1.4.13).
   .cintillo-body {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-
-    &:hover {
-      white-space: initial;
-    }
+    overflow-wrap: anywhere;
   }
 }
 
@@ -129,11 +131,23 @@ body:not([class*="section-"]) {
           padding: 0 5px 0 5px;
         }
 
-        a.nav-link {
+        a.nav-link,
+        & > button.nav-link {
           padding: 6px 3px 6px 3px;
         }
 
-        & > a.nav-link {
+        // Selector d'idioma: és un <button> (obre la llista), amb el mateix
+        // aspecte que els enllaços del menú.
+        & > button.nav-link {
+          background: none;
+          border: 0;
+          color: var(--bs-link-color);
+          font: inherit;
+          line-height: inherit;
+        }
+
+        & > a.nav-link,
+        & > button.nav-link {
           float: left;
           position: relative;
           z-index: 1002; /* Above the parent's pseudo-element */
@@ -174,7 +188,8 @@ body:not([class*="section-"]) {
           }
 
           & > label:after,
-          & > a {
+          & > a,
+          & > button.nav-link {
             color: var(--bs-primary-hover) !important;
           }
 
@@ -312,7 +327,7 @@ body:not([class*="section-"]) {
 
         &:focus,
         &:not(:placeholder-shown) {
-          border: 1px solid #ced4da;
+          border: 1px solid var(--bs-gray-600); // #ced4da feia 1,5:1 (1.4.11)
           width: 200px;
           padding: 0.375rem 0.75rem;
           margin-left: 0.75rem;
@@ -322,7 +337,7 @@ body:not([class*="section-"]) {
       &:hover {
 
         input#searchGadget {
-          border: 1px solid #ced4da;
+          border: 1px solid var(--bs-gray-600);
           width: 200px;
           padding: 0.375rem 0.75rem;
           margin-left: 0.75rem;
@@ -338,7 +353,12 @@ body:not([class*="section-"]) {
       padding: 0;
       font: inherit;
       cursor: pointer;
-      outline: inherit;
+
+      // Abans 'outline: inherit' anul·lava l'anell de focus (2.4.7).
+      &:focus-visible {
+        outline: 3px solid var(--gw-focus-color);
+        outline-offset: 2px;
+      }
     }
 
     @media (min-width: 992px) {

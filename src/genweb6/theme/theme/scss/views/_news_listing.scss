@@ -16,3 +16,15 @@ body.template-news_listing {
 		}
 	}
 }
+
+// El títol de cada notícia ara és un h2 dins del div.mb-1 (abans només l'enllaç):
+// que hereti mida, interlineat i font del div, com abans.
+div.existing-content.template-news_listing #content-core div.mb-1 > h2,
+body.template-news_listing #content-core div.mb-1 > h2 {
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+}

@@ -9,8 +9,19 @@
        url("fonts/upc/upc-icones.svg#upc-icones") format("svg");
 }
 
-[id] {
-  scroll-margin-top: 100px;
+// Capçalera sticky (#content-header): el focus i les àncores no poden quedar
+// tapats (2.4.11). scroll-padding substitueix l'antic [id] { scroll-margin-top },
+// que només valia per a elements amb id (i se sumaria a aquest padding).
+// #header fa 92px (72px amb .shink) a totes les amplades; +8px de marge.
+// Abaix, espai per als botons fixos (back-to-top, Coloq.ia).
+// --gw-sticky-header-height permet que un JS hi posi l'alçada real (cintillo).
+html {
+  scroll-padding-top: calc(var(--gw-sticky-header-height, 92px) + 8px);
+  scroll-padding-bottom: 80px;
+}
+
+html:has(#header.shink) {
+  scroll-padding-top: calc(var(--gw-sticky-header-height, 72px) + 8px);
 }
 
 body {
@@ -538,7 +549,7 @@ a.wrapper-img-link:before {
 .upc-input {
   padding: 0.5rem 0.75rem;
   font-size: 1rem;
-  border: 1px solid #ccc;
+  border: 1px solid var(--bs-gray-600); // #ccc feia 1,6:1 (1.4.11)
   border-radius: 4px;
 }
 

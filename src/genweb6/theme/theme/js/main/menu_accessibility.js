@@ -179,17 +179,16 @@
             });
         });
         
-        // Handle language selector (uses <a href="#"> so it's already focusable)
+        // Selector d'idioma: botó que obre i tanca una llista d'enllaços (patró
+        // disclosure, no menú ARIA). Intro i Espai ja fan clic en un <button>.
         const langSelector = document.querySelector('#portal-navbar .nav-lang.has_subtree');
         if (langSelector) {
-            const langLink = langSelector.querySelector('a.nav-link');
+            const langLink = langSelector.querySelector(':scope > button.nav-link');
             const langDropdown = langSelector.querySelector('ul.dropdown');
-            
+
             if (langLink && langDropdown) {
-                langLink.setAttribute('aria-haspopup', 'true');
                 langLink.setAttribute('aria-expanded', 'false');
-                langDropdown.setAttribute('role', 'menu');
-                
+
                 let langOpen = false;
                 
                 function openLangMenu() {
@@ -208,30 +207,28 @@
                     }
                 }
                 
-                // Prevent default navigation
-                langLink.addEventListener('click', function(e) {
-                    e.preventDefault();
+                // Clic, Intro o Espai: obre o tanca la llista.
+                langLink.addEventListener('click', function() {
                     if (langOpen) {
                         closeLangMenu();
                     } else {
                         openLangMenu();
                     }
                 });
-                
+
                 langLink.addEventListener('keydown', function(e) {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        if (langOpen) {
-                            closeLangMenu();
-                        } else {
-                            openLangMenu();
-                        }
-                    } else if (e.key === 'Escape') {
-                        e.preventDefault();
-                        closeLangMenu();
-                    } else if (e.key === 'ArrowDown' && !langOpen) {
+                    if (e.key === 'ArrowDown' && !langOpen) {
                         e.preventDefault();
                         openLangMenu();
+                    }
+                });
+
+                // Escape des del botó o des d'un idioma: tanca i torna al botó.
+                langSelector.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape' && langOpen) {
+                        e.preventDefault();
+                        closeLangMenu();
+                        langLink.focus();
                     }
                 });
                 

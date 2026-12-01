@@ -12,3 +12,11 @@
 		}
 	}
 }
+
+// La capçalera és un h2.portlet-title dins del .card-header: que es vegi com
+// la capçalera d'abans (sense l'estil general de .portlet h2.portlet-title).
+.portlet .card-header h2.portlet-title {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}

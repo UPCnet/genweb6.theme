@@ -43,10 +43,21 @@ $(document).ready(function(){
 
     var btt_duration = 300;
 
-    $('#hero a.down-hero').on('click', function(){
+    // Botó «baixa al contingut» del hero a pantalla completa: fa scroll i porta
+    // el focus al contingut principal (si no, el focus es quedava al botó).
+    $('#hero .down-hero').on('click', function(event){
         event.preventDefault();
-        $('html, body').animate({scrollTop: $('#hero')[0].scrollHeight}, btt_duration);
-        return false;
+        var main = document.getElementById('main-container');
+        $('html, body').stop().animate(
+            {scrollTop: $('#hero')[0].scrollHeight}, btt_duration
+        ).promise().done(function(){
+            if (main) {
+                if (!main.hasAttribute('tabindex')) {
+                    main.setAttribute('tabindex', '-1');
+                }
+                main.focus({preventScroll: true});
+            }
+        });
     });
 });
 

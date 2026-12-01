@@ -66,7 +66,9 @@
         }
 
         /* Square icon (Mobiles only) */
-        &[target="_blank"] h2::after {
+        // L'ítem del tile de tres destacats ara és h3 (abans h2, al nivell del títol del tile).
+        &[target="_blank"] h2::after,
+        &[target="_blank"] h3::after {
 
             @media (max-width: 420px) {
                 content: " \e91c";
@@ -94,7 +96,8 @@
             background-position: center;
         }
 
-        h2 {
+        h2,
+        h3 {
             font-size: var(--gw-font-size-xl);
             font-weight: 900;
             margin: 0;
@@ -122,6 +125,7 @@
         }
 
         img+h2,
+        img+h3,
         img~p {
             background: rgba(255, 255, 255, .8);
             -webkit-backdrop-filter: blur(1px);
@@ -139,6 +143,7 @@
             -webkit-font-smoothing: subpixel-antialiased;
 
             & img+h2,
+            & img+h3,
             & img~p {
                 background: rgba(255, 255, 255, .85);
                 -webkit-backdrop-filter: blur(3px);
@@ -195,7 +200,8 @@
                 background-color: #ffffff;
                 border: 2px solid var(--bs-primary);
 
-                h2 {
+                h2,
+                h3 {
                     color: var(--bs-primary);
                     font-weight: 500;
                 }

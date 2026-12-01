@@ -59,7 +59,9 @@
             border-bottom: unset;
             color: var(--bs-body-color);
         }
-        p.title {
+        // El títol de l'ítem ara és un h3.title (abans p.title).
+        p.title,
+        .title {
             font-weight: 400;
             font-size: var(--gw-font-size-xl);
         }

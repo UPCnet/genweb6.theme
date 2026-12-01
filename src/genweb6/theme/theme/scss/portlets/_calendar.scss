@@ -77,8 +77,9 @@
           &.cal_prev_month,
           &.cal_next_month {
 
+            // gray-500 feia 2,07:1 sobre blanc; #5c636a fa 6,09:1 (1.4.3).
             span {
-              color: var(--bs-gray-500);
+              color: #5c636a;
             }
 
             &.cal_has_events {
@@ -86,7 +87,8 @@
 
               a {
                 font-weight: 700;
-                color: var(--bs-gray-500);
+                // Sobre #deeef7: gray-500 1,75:1, gray-600 3,95:1; #5c636a 5,13:1.
+                color: #5c636a;
               }
             }
           }

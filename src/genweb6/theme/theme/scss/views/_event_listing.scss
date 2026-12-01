@@ -12,3 +12,11 @@ body.template-event_listing {
         }
     }
 }
+
+// El dia del calendari ara és un div (abans un h3 només per l'estil): conserva
+// la font i el color que tenia com a titular.
+.cal_day {
+  font-family: 'Fira sans';
+  color: var(--bs-gray-800);
+  line-height: 1.2;
+}

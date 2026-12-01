@@ -16,3 +16,14 @@ body.template-listing_view {
 		}
 	}
 }
+
+// El títol de cada ítem ara és un h2 (abans div > a): sense la font i el color
+// dels titulars, perquè es vegi igual que abans.
+#content-core .listing-item-title {
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+}

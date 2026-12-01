@@ -242,7 +242,12 @@ body.template-homepage {
     background-position: center center;
     background-repeat: no-repeat;
 
-    a.down-hero {
+    // És un <button> (acció, no enllaç): sense fons ni vora de botó.
+    .down-hero {
+      padding: 0;
+      border: 0;
+      background: none;
+      line-height: 1;
       font-size: 3rem;
       color: var(--bs-primary);
       position: absolute;

@@ -68,7 +68,9 @@
     width: 1140px;
     margin: 0 auto;
     margin-bottom: 0px;
-    background: rgba(255, 255, 255, 0.75);
+    // «Fons obscur»: el fons era blanc al 75 % amb text #edf1f2 (1,14:1).
+    // Fons negre al 75 % (sobre blanc queda #404040): 9,1:1 amb el text.
+    background: rgba(0, 0, 0, 0.75);
     padding: 1vh;
     h2 {
         color: #edf1f2 !important;

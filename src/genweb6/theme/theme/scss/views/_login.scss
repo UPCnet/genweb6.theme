@@ -26,15 +26,17 @@
 
 #loginGW {
 
-  h2 > button,
-  h2 {
+  // Cabeceras del acordeón (no cualquier h2: el de «Heu oblidat la
+  // contrasenya?» también es un h2 cuando no hay CAS).
+  .accordion-header > button,
+  .accordion-header {
     color: var(--bs-primary);
   }
 
   .accordion-item:hover {
 
-    h2 > button,
-    h2 {
+    .accordion-header > button,
+    .accordion-header {
       color: var(--bs-primary-hover);
     }
   }

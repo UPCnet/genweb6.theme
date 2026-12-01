@@ -5,7 +5,15 @@ div#social_tags {
     float: right;
     margin-top: -1.2rem;
 
-    a {
+    // «Copiar enllaç» és un <button>: mateix aspecte que els enllaços.
+    button.social-action {
+        padding: 0;
+        border: 0;
+        background: none;
+    }
+
+    a,
+    button.social-action {
         font-size: var(--gw-font-size-xxl);
         text-decoration: none;
         color: var(--bs-body-color);

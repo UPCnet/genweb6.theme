@@ -16,4 +16,22 @@
     width: 120px;
     float: left;
   }
+
+  // El dia ara és un span (abans h3.fs-1, només per l'estil): mateixa mida.
+  .cal_day {
+    margin: 0;
+    font-size: calc(1.375rem + 1.5vw); // com .fs-1 de Bootstrap (responsiu)
+    line-height: 1.2;
+
+    @media (min-width: 1200px) {
+      font-size: 2.5rem;
+    }
+  }
+
+  // El títol de l'acte ara és dins d'un h3: que no n'hereti mida ni interlineat.
+  h3 {
+    margin: 0;
+    font: inherit;
+    line-height: inherit;
+  }
 }

@@ -43,6 +43,13 @@
       order: 1;
       font-weight: 700;
 
+      // Titulars <h3 class="title h5|h6">: abans el text era dins d'un h5/h6
+      // (pes 400) i el 700 només afectava l'enllaç contenidor.
+      &.h5,
+      &.h6 {
+        font-weight: 400;
+      }
+
       * {
         color: var(--bs-dark);
         font-size: var(--gw-font-size-xl);
@@ -147,7 +154,10 @@
 
     }
 
-    .carousel-caption h5{
+    // El titular ara és <h3 class="title h5"><a>…</a></h3>: el blanc també a l'enllaç.
+    .carousel-caption h5,
+    .carousel-caption .h5,
+    .carousel-caption .h5 a {
       color:#fff !important;
     }
 
@@ -225,7 +235,9 @@
         object-fit: contain;
       }
 
-      a.title {
+      // Enllaç de la imatge (a.title) i enllaç del titular (.title > a).
+      a.title,
+      .title > a {
 
         &:hover {
           color: var(--bs-primary);
@@ -242,6 +254,27 @@
     }
   }
 
+
+  // Botó d'aturar el passi automàtic: primer control, a dalt a l'esquerra.
+  .carousel-control-pause {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    padding: 0;
+    border: 0;
+    background: none;
+    line-height: 1;
+
+    i.bi {
+      font-size: 1.5rem;
+      color: var(--bs-primary);
+    }
+
+    &:hover i.bi {
+      color: var(--bs-primary-hover);
+    }
+  }
 
   .carousel-control-prev,
   .carousel-control-next {
@@ -351,7 +384,8 @@
           font-size: 14px;
         }
 
-        h6 {
+        h6,
+        .h6 {
           color: var(--bs-dark);
         }
       }
