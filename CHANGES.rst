@@ -2,11 +2,24 @@ Changelog
 =========
 
 
-1.69 (unreleased)
+1.69 (2026-12-04)
 -----------------
 
-- Nothing changed yet.
-
+* [UPD] Imagenes con el nuevo color corportativo [Iago López]
+* [FIX] Accesibilidad: botón de pausa del carrusel múltiple con caja y borde azul UPC, fuera de las imágenes [Iago López]
+* [FIX] Accesibilidad: separación entre portlets de banners por clase en vez de #baners (id ya no fijo) [Iago López]
+* [FIX] Accesibilidad (WCAG 2.2 AA): foco visible, contraste y comportamiento de teclado [Iago López]
+  - Nuevo _focus.scss: contorno de foco visible en enlaces, botones y campos; scroll-margin bajo la cabecera fija; bordes de campos más oscuros.
+  - Selector de idioma como disclosure (Intro/Espai/Escape) y menú móvil con nombre correcto.
+  - Carrusel: botón de pausa con nombre alterno, se para con el foco dentro y respeta prefers-reduced-motion.
+  - Copiar enlace como botón real con aviso «Copiat!» en región viva.
+  - Vídeo y slider de logos: controles de pausa y reduced-motion; título sobre «Fons obscur» con contraste.
+  - Ajustes visuales tras los cambios de encabezados (listados, agenda, esdeveniments, destacats) y contraste en calendario y netejar metadades.
+  - Recompilados CSS y JS.
+* [UPD] Use new UPC color in netejar metadades view [Clàudia Andreu]
+* [ADD] Netejar metadades view styles and JS moved from genweb6.core template [Clàudia Andreu]
+* [UPD] Cambir color UPC [Iago López]
+* [FIX] Vista de álbum: el margen del botón no depende de que el titular sea h5 [Iago López]
 
 1.68 (2026-11-18)
 -----------------
