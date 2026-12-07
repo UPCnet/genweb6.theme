@@ -20,6 +20,6 @@
     "semver-regex": "^3.1.4",
     "tmp": "^0.2.6",
     "trim-newlines": "^3.0.1",
-    "websocket-driver": "^0.7.5"
+    "websocket-driver": "^0.8.3"
   }
 }
