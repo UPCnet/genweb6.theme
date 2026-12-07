@@ -2,11 +2,10 @@ Changelog
 =========
 
 
-1.70 (unreleased)
+1.70 (2026-12-07)
 -----------------
 
-- Nothing changed yet.
-
+* [FIX] Dependabot: websocket-driver 0.7.5 → 0.8.3 (alertas #95-#100) [Iago López]
 
 1.69 (2026-12-04)
 -----------------
